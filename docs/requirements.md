@@ -7,7 +7,8 @@ revised using TP-001 results.
 
 The first complete version plays one octave (12 adjacent keys, black and white)
 on an acoustic piano. The design must be able to scale to 88 keys. A person does
-not need to play at the same time.
+not need to play at the same time. Songs are stored in advance; live MIDI input is
+out of scope ([decision 0003](decisions/0003-play-stored-files-only.md)).
 
 The piano is not chosen. The apparatus may press the keys from above or be
 installed inside, depending on cost and sound quality.
@@ -16,11 +17,21 @@ installed inside, depending on cost and sound quality.
 
 | ID | Requirement | Verified by |
 | --- | --- | --- |
-| REQ-F1 | Play notes from standard MIDI input | System test |
+| REQ-F1 | Play stored Standard MIDI Files | System test |
 | REQ-F2 | Produce at least 8 distinguishable, monotonic loudness levels per key **(P)** | TP-001 |
 | REQ-F3 | Hold any note for its written duration without overheating | TP-001 |
 | REQ-F4 | Repeat one key at 8 notes per second or faster **(P)** | TP-001 |
 | REQ-F5 | Play all 12 prototype keys at once | 12-key test |
+
+## Score import
+
+An offline job, separate from playback. See [score import](analysis/score-import.md).
+
+| ID | Requirement | Verified by |
+| --- | --- | --- |
+| REQ-I1 | Convert printed piano sheet music (PDF or image) to a MIDI file | Import test |
+| REQ-I2 | Let the user review and correct the result before it is played | Import test |
+| REQ-I3 | Report failed pages and suspect measures instead of hiding them | Import test |
 
 ## Quietness
 
