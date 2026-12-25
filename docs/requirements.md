@@ -1,0 +1,48 @@
+# Requirements
+
+Targets marked **(P)** are provisional engineering judgments, to be confirmed or
+revised using TP-001 results.
+
+## Scope
+
+The first complete version plays one octave (12 adjacent keys, black and white)
+on an acoustic piano. The design must be able to scale to 88 keys. A person does
+not need to play at the same time.
+
+The piano is not chosen. The apparatus may press the keys from above or be
+installed inside, depending on cost and sound quality.
+
+## Functional
+
+| ID | Requirement | Verified by |
+| --- | --- | --- |
+| REQ-F1 | Play notes from standard MIDI input | System test |
+| REQ-F2 | Produce at least 8 distinguishable, monotonic loudness levels per key **(P)** | TP-001 |
+| REQ-F3 | Hold any note for its written duration without overheating | TP-001 |
+| REQ-F4 | Repeat one key at 8 notes per second or faster **(P)** | TP-001 |
+| REQ-F5 | Play all 12 prototype keys at once | 12-key test |
+
+## Quietness
+
+| ID | Requirement | Verified by |
+| --- | --- | --- |
+| REQ-N1 | Mechanism noise at least 20 dB below the piano note at the same MIDI velocity, at 1 m **(P)** | TP-001 |
+| REQ-N2 | No audible drive whine; PWM at 20 kHz or higher | TP-001 |
+| REQ-N3 | No fan needed for the 12-key prototype | 12-key test |
+
+## Consistency
+
+| ID | Requirement | Verified by |
+| --- | --- | --- |
+| REQ-C1 | Strike-to-strike loudness standard deviation of 1 dB or less over 100 strikes **(P)** | TP-001 |
+| REQ-C2 | Note onset standard deviation of 5 ms or less **(P)** | TP-001 |
+| REQ-C3 | Loudness drift of 1 dB or less between cold and warm actuator **(P)** | TP-001 |
+
+## Efficiency, cost and safety
+
+| ID | Requirement | Verified by |
+| --- | --- | --- |
+| REQ-E1 | Reduce power after the strike to the minimum that holds the key down | TP-001 |
+| REQ-E2 | Report cost per key, extrapolated to 88 keys, for every actuator option | Analysis |
+| REQ-S1 | All keys release on loss of power, control or communication | Fault test |
+| REQ-S2 | No permanent damage to the piano, and no force on a key beyond hard human playing | TP-001 |
