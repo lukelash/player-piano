@@ -1,28 +1,31 @@
 # Architecture
 
 ```
-MIDI source -> scheduler -> per-key controller -> driver -> actuator -> key
+MIDI file -> scheduler -> per-key controller -> driver -> actuator -> key
                                    ^                           |
                                    +---- position sensor <-----+
 ```
 
+Sheet music is converted to MIDI files by a separate offline job, described in
+[score import](analysis/score-import.md).
+
 | Subsystem | Responsibility | State |
 | --- | --- | --- |
+| Score import | Turn sheet music into reviewed MIDI files | Concept |
 | Scheduler | Start each strike early so notes sound on time | Concept |
 | Per-key controller | Turn MIDI velocity into a motion or force profile | Concept |
 | Driver | Current-controlled switching above 20 kHz | Concept |
 | Actuator | Move the key quietly and repeatably | Under selection |
 | Sensor | Measure actuator or key position | Under selection |
 
-## Fixed playback delay
+## Travel-time compensation
 
 Soft notes take longer to sound than loud ones. The sizing model estimates about
 140 ms of key travel for a very soft note and 25 ms for a loud one. If every
 strike began at its MIDI timestamp, soft notes would lag audibly.
 
-The scheduler will therefore delay all playback by a fixed amount (initially
-250 ms) and start each strike early by its own calibrated travel time. Playback
-from files is unaffected. Live MIDI input would have this delay.
+Songs are stored, so the scheduler knows each note in advance and starts its
+strike early by that key's calibrated travel time.
 
 ## Scaling
 

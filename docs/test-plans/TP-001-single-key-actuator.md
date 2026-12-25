@@ -2,6 +2,28 @@
 
 **Purpose:** choose the actuator using measured noise, consistency and efficiency.
 
+## Stages
+
+The available test instrument is an electronic keyboard with unweighted keys and
+no MIDI output. It cannot represent the load of an acoustic key, so testing is
+split:
+
+| Stage | Load | What it can settle |
+| --- | --- | --- |
+| 1a | Weighted test lever | Force, control, heat, repetition, noise comparison |
+| 1b | Electronic keyboard | Contact, fit, basic timing; loudness if touch-sensitive |
+| 2 | Real acoustic key and action | Loudness, noise and consistency requirements |
+
+**Weighted test lever:** a pivoted key-sized lever with 10 mm travel, felt stops,
+about 0.5 N resting resistance and an effective mass of about 0.43 kg at the
+contact point. That matches the sizing model without the actuator. It does not
+reproduce hammer release, so it cannot replace stage 2.
+
+Limit force on the electronic keyboard: start at 2 N and use a firm travel stop.
+Its unweighted keys are not built for the forces an acoustic key needs.
+
+Stage 1 may eliminate candidates. Do not buy parts for 12 or 88 keys before stage 2.
+
 ## Candidates
 
 | Code | Configuration |
@@ -16,14 +38,21 @@ A1 to A3 use the same solenoid, so they show what damping and feedback each add.
 
 ## Equipment
 
-- One piano key and its complete action, on a piano or a bench model
+- Stage 1: weighted test lever and the electronic keyboard
+- Stage 2: one piano key and its complete action, on a piano or a bench model
 - Rigid frame that isolates the actuator from the piano case
 - Current-limited 24 V supply, driver with current sensing, microcontroller
 - Position sensor, thermocouple, and a microphone fixed 1 m away
 
+If the keyboard has a headphone output, record it directly for note timing and
+loudness. This leaves the microphone free to capture mechanism noise.
+
 Record the part numbers, positions, microphone gain and room noise floor.
 
 ## Procedure
+
+On the lever, use its measured speed at the end of travel in place of loudness.
+On the keyboard, turn the volume off in place of muting the string.
 
 1. **Static force.** Measure actuator force every 1 mm of stroke at rated
    current. Compare with the sizing model before attaching the key.

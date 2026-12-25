@@ -1,7 +1,8 @@
 # player-piano
 
-An apparatus that plays a physical acoustic piano from MIDI. The priorities are
-quiet mechanics, consistent strikes and efficient use of power.
+An apparatus that plays stored MIDI files on a physical acoustic piano. The
+priorities are quiet mechanics, consistent strikes and efficient use of power. A
+separate offline job will convert sheet music to MIDI.
 
 **Status:** hardware selection. Nothing has been built yet. The next step is the
 single-key test rig in [TP-001](docs/test-plans/TP-001-single-key-actuator.md).
@@ -13,6 +14,7 @@ single-key test rig in [TP-001](docs/test-plans/TP-001-single-key-actuator.md).
 | [Requirements](docs/requirements.md) | What the system must do, and how each item is verified |
 | [Architecture](docs/architecture.md) | Subsystems and the signal path |
 | [Actuator selection](docs/analysis/actuator-selection.md) | Force sizing and comparison of candidates |
+| [Score import](docs/analysis/score-import.md) | Converting sheet music to MIDI |
 | [Decisions](docs/decisions/) | Design decisions and their reasons |
 | [Test plans](docs/test-plans/) | Repeatable procedures and pass criteria |
 | [Safety](docs/safety.md) | Electrical, thermal and mechanical hazards |
