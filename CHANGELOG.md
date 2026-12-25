@@ -9,3 +9,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Project structure, requirements, architecture, safety notes and roadmap.
 - Initial actuator analysis and the TP-001 single-key test plan.
 - Actuator sizing tool with unit tests and CI.
+- Score import requirements and proposed design.
+
+### Changed
+
+- Playback is limited to stored files (decision 0003).
+- TP-001 is split into bench and acoustic stages.
