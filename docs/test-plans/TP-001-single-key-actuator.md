@@ -4,14 +4,14 @@
 
 ## Stages
 
-The available test instrument is an electronic keyboard with unweighted keys and
-no MIDI output. It cannot represent the load of an acoustic key, so testing is
+The available test instrument is a Casio CTK-2500 with unweighted keys, no MIDI
+output and a 6.3 mm headphone jack. We assume it is not touch-sensitive. It cannot represent the load of an acoustic key, so testing is
 split:
 
 | Stage | Load | What it can settle |
 | --- | --- | --- |
 | 1a | Weighted test lever | Force, control, heat, repetition, noise comparison |
-| 1b | Electronic keyboard | Contact, fit, basic timing; loudness if touch-sensitive |
+| 1b | Electronic keyboard | Contact, fit, timing, repetition, mechanism noise |
 | 2 | Real acoustic key and action | Loudness, noise and consistency requirements |
 
 **Weighted test lever:** a pivoted key-sized lever with 10 mm travel, felt stops,
@@ -42,10 +42,9 @@ A1 to A3 use the same solenoid, so they show what damping and feedback each add.
 - Stage 2: one piano key and its complete action, on a piano or a bench model
 - Rigid frame that isolates the actuator from the piano case
 - Current-limited 24 V supply, driver with current sensing, microcontroller
-- Position sensor, thermocouple, and a microphone fixed 1 m away
+- Position sensors on the key and the plunger, thermocouple, and a microphone fixed 1 m away
 
-If the keyboard has a headphone output, record it directly for note timing and
-loudness. This leaves the microphone free to capture mechanism noise.
+Record the keyboard's headphone output directly for note timing. This leaves the microphone free to capture mechanism noise.
 
 Record the part numbers, positions, microphone gain and room noise floor.
 
@@ -62,13 +61,18 @@ On the keyboard, turn the volume off in place of muting the string.
 4. **Consistency.** 100 strikes each at soft, medium and loud levels.
 5. **Repetition.** Increase the rate until notes are missed.
 6. **Heat.** Loop a dense pattern for 20 minutes, then repeat step 4 while warm.
-7. **Hold.** Find the minimum power that keeps the key down.
+7. **Hold.** Find the minimum power that keeps the key down. Listen for clicking
+   or whine at reduced power.
+8. **Release.** Compare the noise of three release methods: cutting power, ramping
+   it down, and two braking pulses. Start the pulses from the published timings in
+   [prior art](../analysis/prior-art.md).
 
 ## Results to report
 
 | Metric | Requirement |
 | --- | --- |
 | Note level minus mechanism noise, per level | REQ-N1 |
+| Release noise, per method | REQ-N4 |
 | Loudness and onset standard deviation | REQ-C1, REQ-C2 |
 | Loudness drift, cold to warm | REQ-C3 |
 | Distinguishable levels, maximum repetition rate | REQ-F2, REQ-F4 |
