@@ -28,6 +28,18 @@ Start with Audiveris for clean PDFs. An
 program consistently best, and accuracy varied widely between pieces, so compare
 both on our own scores. Check each license before distributing anything.
 
+## Working toolchain
+
+These run on a PC, because recognition is probably too demanding for the Pi Zero 2:
+
+1. Audiveris reads the PDF and saves MusicXML.
+2. MuseScore opens it for listening and correction, and exports MIDI.
+3. A later script using `music21` flags suspect measures and sends songs to the Pi.
+
+Paid apps such as PlayScore 2 and Soundslice are fallbacks and have not been
+researched. Many well-known pieces already exist as MIDI files. Check copyright
+before performing newer music in public.
+
 ## Expression
 
 A literal conversion sounds mechanical: printed scores give only approximate

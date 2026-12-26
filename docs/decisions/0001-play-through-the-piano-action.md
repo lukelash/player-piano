@@ -1,6 +1,6 @@
 # 0001: Play through the piano action
 
-**Status:** proposed
+**Status:** accepted
 
 ## Context
 

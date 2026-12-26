@@ -17,6 +17,10 @@ single-key test rig in [TP-001](docs/test-plans/TP-001-single-key-actuator.md).
 | [Prior art](docs/analysis/prior-art.md) | Lessons from hobbyist and commercial systems |
 | [Score import](docs/analysis/score-import.md) | Converting sheet music to MIDI |
 | [Decisions](docs/decisions/) | Design decisions and their reasons |
+| [Sub-projects](docs/sub-projects.md) | Major parts of the work and their technologies |
+| [Rig 01](hardware/rig-01/README.md) | Single-key rig design |
+| [Test instrument](docs/analysis/test-instrument.md) | Casio measurements and press point |
+| [Cost](docs/analysis/cost.md) | 12-key estimate |
 | [Test plans](docs/test-plans/) | Repeatable procedures and pass criteria |
 | [Safety](docs/safety.md) | Electrical, thermal and mechanical hazards |
 | [Roadmap](docs/roadmap.md) | Milestones and their exit criteria |
@@ -38,6 +42,7 @@ The tools need Python 3.9 or later and no other packages.
 cd tools
 python -m unittest
 python actuator_sizing.py
+python press_point.py
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before making a change.

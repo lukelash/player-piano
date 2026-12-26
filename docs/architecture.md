@@ -1,10 +1,16 @@
 # Architecture
 
 ```
-MIDI file -> scheduler -> per-key controller -> driver -> actuator -> key
+Phone or PC -> Wi-Fi -> Raspberry Pi (library, web page) -> whole song -> Teensy
+
+On the Teensy:
+song -> scheduler -> per-key controller -> driver -> actuator -> key
                                    ^                           |
                                    +---- position sensor <-----+
 ```
+
+The split is explained in [decision 0005](decisions/0005-pi-and-microcontroller.md),
+and song handling in [decision 0006](decisions/0006-song-storage-and-selection.md).
 
 Sheet music is converted to MIDI files by a separate offline job, described in
 [score import](analysis/score-import.md).
@@ -12,9 +18,10 @@ Sheet music is converted to MIDI files by a separate offline job, described in
 | Subsystem | Responsibility | State |
 | --- | --- | --- |
 | Score import | Turn sheet music into reviewed MIDI files | Concept |
+| Song library | Store, check and select songs on the Pi | Concept |
 | Scheduler | Start each strike early so notes sound on time | Concept |
-| Per-key controller | Turn MIDI velocity into a motion or force profile | Concept |
-| Driver | Current-controlled switching above 20 kHz | Concept |
+| Per-key controller | Turn MIDI velocity into a motion or force profile; one gentle profile on the Casio | Concept |
+| Driver | Current-controlled switching above 20 kHz | [Rig 01](../hardware/rig-01/README.md) design |
 | Actuator | Move the key quietly and repeatably | Under selection |
 | Sensor | Measure actuator or key position | Under selection |
 
