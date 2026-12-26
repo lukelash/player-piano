@@ -10,6 +10,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Initial actuator analysis and the TP-001 single-key test plan.
 - Actuator sizing tool with unit tests and CI.
 - Score import requirements and proposed design.
+- Prior-art review, with a release-noise requirement and test.
 
 ### Changed
 

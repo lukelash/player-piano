@@ -1,6 +1,7 @@
 # Actuator selection
 
 **Status:** first pass, from published figures and a simple model. No measurements.
+See [prior art](prior-art.md) for how others have built these systems.
 
 ## Conclusion
 
@@ -51,7 +52,8 @@ What this means:
 - **Actuator mass matters.** It costs force, and its energy becomes stop noise.
 
 Pushing the back of the key from inside changes the leverage: less travel, more
-force. Repeat the sizing once the piano's geometry is known.
+force. Commercial systems work this way, and it is the preferred location for the
+full build. Repeat the sizing once the piano's geometry is known.
 
 ## Candidates
 
@@ -71,8 +73,10 @@ Ratings are engineering judgment unless a source is given.
 Force falls steeply as the air gap grows, so a solenoid is weakest at the start of
 the stroke, where the key needs accelerating. One hobby part, the JF-1039B, is
 listed at 25 N with 10 mm travel at 12 V and 400 mA [6]. That is under 5 W, so 25 N
-is probably available only near the end of the stroke. Its listing also warns
-against long energizing. Require a force-stroke curve, or measure one.
+is probably available only near the end of the stroke. A builder using the 24 V
+version measured 750 mA (18 W) and found it "unreasonably hot" after 40 seconds
+[10]. Reduce power once the key is down. Require a force-stroke curve, or measure
+one.
 
 One 88-key hobby build settled on 25 N solenoids with PWM velocity control [7].
 
@@ -82,7 +86,7 @@ Sources of solenoid noise, and the planned remedies:
 | --- | --- |
 | Plunger hitting its end stop | Let the key bottom first; elastomer stop |
 | Plunger hitting the key | Keep a felt tip resting on the key |
-| Return impact | Ramp the current down instead of cutting it |
+| Return impact | Ramp the current down, or apply timed braking pulses |
 | Sliding rattle | Low-friction guide, close fit |
 | Coil whine | PWM at 20 kHz or higher |
 | Frame resonance | Stiff frame, isolated mounting |
@@ -107,8 +111,8 @@ white keys are only about 23.5 mm apart, so motors would need staggering.
   so a coil 50 °C warmer draws about 16% less current at the same voltage.
 - Sense position with a linear Hall sensor and magnet, or a reflective optical
   sensor. Yamaha's patents describe both plunger and key sensing, and note that
-  the plunger and key do not always move together [1]. Start with the plunger, and
-  compare with the key during TP-001.
+  the plunger and key do not always move together [1]. Sense both in TP-001, and
+  use the key as the reference.
 - Teensy 4.1 is the provisional rig controller, for its USB MIDI support and
   processing headroom. Reconsider for the 88-key design.
 
@@ -127,6 +131,8 @@ white keys are only about 23.5 mm apart, so motors would need staggering.
 7. [Arduino blog, 88-key solenoid piano](https://blog.arduino.cc/2025/02/18/this-robotic-piano-has-solenoids-for-all-88-keys/)
 8. [eBay voice coil listings](https://www.ebay.com/shop/voice-coil-actuator?_nkw=voice+coil+actuator)
 9. [H2W NCC04-10-005-1A](https://www.e-motionsupply.com/product_p/ncc04-10-005-1a.htm)
+10. [PianoProject](https://github.com/bbswitzer/PianoProject)
 
-Sources were read as search summaries on 2026-12-25, not in full. Check the
-originals before relying on a figure for a purchase.
+Most sources were read as search summaries on 2026-12-25. The patents in [1] and
+source 10 were read more closely. Check the originals before relying on a figure
+for a purchase.

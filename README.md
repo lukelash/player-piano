@@ -14,6 +14,7 @@ single-key test rig in [TP-001](docs/test-plans/TP-001-single-key-actuator.md).
 | [Requirements](docs/requirements.md) | What the system must do, and how each item is verified |
 | [Architecture](docs/architecture.md) | Subsystems and the signal path |
 | [Actuator selection](docs/analysis/actuator-selection.md) | Force sizing and comparison of candidates |
+| [Prior art](docs/analysis/prior-art.md) | Lessons from hobbyist and commercial systems |
 | [Score import](docs/analysis/score-import.md) | Converting sheet music to MIDI |
 | [Decisions](docs/decisions/) | Design decisions and their reasons |
 | [Test plans](docs/test-plans/) | Repeatable procedures and pass criteria |

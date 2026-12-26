@@ -40,6 +40,7 @@ An offline job, separate from playback. See [score import](analysis/score-import
 | REQ-N1 | Mechanism noise at least 20 dB below the piano note at the same MIDI velocity, at 1 m **(P)** | TP-001 |
 | REQ-N2 | No audible drive whine; PWM at 20 kHz or higher | TP-001 |
 | REQ-N3 | No fan needed for the 12-key prototype | 12-key test |
+| REQ-N4 | Key release is no louder than the strike's mechanism noise at the same velocity **(P)** | TP-001 |
 
 ## Consistency
 

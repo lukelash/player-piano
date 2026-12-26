@@ -19,5 +19,4 @@ Score import is independent of the hardware and can proceed at any time:
 ## Open questions
 
 - Which piano, and is it an upright or a grand? This sets the mounting geometry.
-- Is the test keyboard touch-sensitive, and does it have a headphone output?
 - Where can we get an acoustic action, or time on a piano, for TP-001 stage 2?
