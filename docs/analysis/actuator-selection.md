@@ -78,6 +78,14 @@ version measured 750 mA (18 W) and found it "unreasonably hot" after 40 seconds
 [10]. Reduce power once the key is down. Require a force-stroke curve, or measure
 one.
 
+**First test part:** [Adafruit 413](https://www.adafruit.com/product/413), 12 V. It
+replaces the JF-1039B, whose listing was unavailable on 2026-12-26. It publishes a
+6 N **starting** force, which matches the 6 N Casio target but leaves no margin.
+Force normally rises through the stroke, so a fast press should still be possible.
+It is not sized for weighted keys, which may need about 15 N. A reseller lists an
+older 24 V version at 15 N for similar power, which is inconsistent with the 12 V
+figure and should not be relied on.
+
 One 88-key hobby build settled on 25 N solenoids with PWM velocity control [7].
 
 Sources of solenoid noise, and the planned remedies:

@@ -34,15 +34,28 @@ Carrier: 3/4 in plywood, 4 x 8 in.
 4. Put foam or rubber under the feet, for stability and less noise.
 5. Clamp the carrier to the front of the beam with two C-clamps.
 
-**Wait for the solenoid before drilling the carrier.** No reliable drawing exists
-for it, and listings disagree on size and stroke.
+**Check the solenoid against its drawing before drilling the carrier.**
 
 ## Solenoid
 
+[Adafruit 413](https://www.adafruit.com/product/413), 12 V version. From its
+[drawing](https://media.digikey.com/pdf/Data%20Sheets/Adafruit%20PDFs/413_Web.pdf):
+
+| Property | Value |
+| --- | --- |
+| Stroke | 10 mm |
+| Starting force | 6 N at 12 V, 50% duty |
+| Coil | about 12 ohms, so about 1 A and 12 W |
+| Body | 39.5 long x 29 x 25 mm |
+| Mounting | four M3 threaded holes, 19.5 mm across x 18 mm along; the lower pair is 11 mm above the rod end |
+| Push rod | 8 mm head, extends when powered; return spring fitted |
+
 1. Measure its body, mounting holes, rod and real stroke.
-2. Mount it with the rod that **extends** when powered pointing down. Put thin
-   rubber between the body and the carrier.
-3. Fit a felt tip to the rod. Add a rubber washer where the plunger meets the body.
+2. Mount it with the 8 mm rod head pointing down. Put thin rubber between the body
+   and the carrier.
+3. Extend the head by about 15 mm with a short dowel, then add the felt tip.
+   Without it, the body may hit the neighboring black keys. Add a rubber washer
+   where the plunger meets the body.
 4. Check that its return spring lifts the plunger's weight. If not, support it with
    a small rubber band so it does not rest its weight on the key.
 5. Limit downward travel with a stop, so that it cannot push the key past its
@@ -52,8 +65,9 @@ for it, and listings disagree on size and stroke.
 
 ## Wiring notes
 
-- **The Teensy's pins accept at most 3.3 V.** Never connect 5 V or 24 V to them.
-- Power the Teensy from USB. Do not connect the 24 V supply to it.
+- **The Teensy's pins accept at most 3.3 V.** Never connect 5 V or 12 V to them.
+- Power the Teensy from USB. Do not connect the 12 V supply to it.
+- **Do not use a 24 V supply.** It would push about 2 A through this 12 V coil.
 - The diode's stripe goes to node A. Reversed, it shorts the supply when the
   MOSFET turns on.
 - Both 10k resistors to ground keep the solenoid off while the Teensy starts.
@@ -70,8 +84,8 @@ for it, and listings disagree on size and stroke.
 
 Do these in order, and stop if any check fails.
 
-1. With power off, use the multimeter to check that 24 V and ground are not shorted.
-2. Connect 24 V only. The solenoid must stay off.
+1. With power off, use the multimeter to check that 12 V and ground are not shorted.
+2. Connect 12 V only. The solenoid must stay off.
 3. Press the stop button. Voltage after the button must fall to zero.
 4. Connect USB. The solenoid must still stay off through a Teensy restart.
 5. **Away from the keyboard,** pulse the coil at low power for 50 ms.

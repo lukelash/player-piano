@@ -19,8 +19,7 @@ publish a key force.
 
 ## Where to press
 
-The advertised solenoid stroke is 10 mm, and one listing says 8.5 mm. Both are
-less than the 12.7 mm travel at the front edge. Travel shrinks evenly toward the
+The solenoid's stroke is 10 mm, less than the 12.7 mm travel at the front edge. Travel shrinks evenly toward the
 key's pivot, so the solenoid presses farther back.
 
 **Press 1 3/4 in (44 mm) behind the front edge.** This is just in front of where
@@ -34,8 +33,8 @@ the black keys usually begin, about 2 in back. From `tools/press_point.py`:
 **Design force: 6 N.** This assumes a 25 ms press, 30 g of key mass felt at the
 front edge and a 50 g plunger. Both masses are estimates.
 
-If the real stroke is 8.5 mm, the key may stop just short of the bottom. That is
-acceptable if the note sounds reliably, and it would avoid the landing noise.
+If the key stops just short of the bottom, that is acceptable as long as the note
+sounds reliably, and it would avoid the landing noise.
 
 Black keys need a second row of solenoids farther back, sized from their own
 measurements.
