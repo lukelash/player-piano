@@ -21,6 +21,8 @@ Commit subjects are imperative and prefixed with a type, for example
 
 ## Hardware files
 
+Circuit changes follow the [hardware workflow](docs/workflow.md).
+
 - Commit the editable CAD source along with STEP or STL exports.
 - Commit schematics with a PDF export and record the board revision.
 - Add every purchased part to `hardware/bom.csv`.

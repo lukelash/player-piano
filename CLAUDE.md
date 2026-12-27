@@ -18,6 +18,8 @@ order: quiet, consistent, efficient. Status and next steps: [roadmap](docs/roadm
 - Follow [CONTRIBUTING.md](CONTRIBUTING.md): branches, pull requests, commit style.
 - The owner decides when to merge. Ask first.
 - Run `python -m unittest` in `tools/` before pushing.
+- Follow the [hardware workflow](docs/workflow.md). Use `/design-circuit` for any change
+  to a circuit, its parts or power-up steps, then `/design-review`.
 - Label every number as measured, sourced (with a link) or estimated. Never present
   a seller's headline force as the starting force.
 - Record findings and decisions in the repo as they are made, not only in chat.

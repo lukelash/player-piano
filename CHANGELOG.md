@@ -17,6 +17,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `CLAUDE.md`, with working instructions for Claude sessions.
 - Ledex 195207-228 as a second test solenoid for rig 01, with search findings.
 - Solder-free, Pi-only demo: wiring diagram, parts and build steps.
+- Hardware workflow, with `/design-circuit` and `/design-review` skills.
+- Electrical reviewer agent, design checklist and first review of the demo.
 - Prior-art review, with a release-noise requirement and test.
 
 ### Changed
