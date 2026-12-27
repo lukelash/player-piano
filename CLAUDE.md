@@ -18,6 +18,9 @@ order: quiet, consistent, efficient. Status and next steps: [roadmap](docs/roadm
 - Follow [CONTRIBUTING.md](CONTRIBUTING.md): branches, pull requests, commit style.
 - The owner decides when to merge. Ask first.
 - Run `python -m unittest` in `tools/` before pushing.
+- Design circuits against the [electrical checklist](docs/electrical-checklist.md). After
+  any change to a circuit, its parts or power-up steps, have the `electrical-reviewer`
+  agent review it, and save the result in `docs/reviews/`.
 - Label every number as measured, sourced (with a link) or estimated. Never present
   a seller's headline force as the starting force.
 - Record findings and decisions in the repo as they are made, not only in chat.
