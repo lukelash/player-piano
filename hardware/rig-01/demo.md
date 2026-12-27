@@ -117,9 +117,10 @@ climbs toward 2.2k. From here on, wait 15 s after unplugging before touching wir
 
 7. **Relay.** Plug in and press Start. The relay clicks and A stays at 12 V. The
    solenoid must not move. Press Stop: A falls to zero and stays there after releasing
-   Stop. Press Start, then unclamp the thermal switch and warm **only the
-   switch** with a hair dryer. The relay must click off within 2 minutes and stay off
-   once cool. Refit the switch. It must cool below about 40 C before Start works.
+   Stop. Then unplug, unclamp the thermal switch and keep its leads insulated.
+   Plug in, press Start and warm **only the switch** with a hair dryer. The relay must
+   click off within 2 minutes and stay off once cool. Unplug and refit the switch. It
+   must cool below about 40 C before Start works again.
 8. **Pulse.** Press Start and pulse the solenoid at low power for 50 ms. It should
    twitch once, and the relay must stay on.
 9. **Crash test.** Two checks, both needed:
