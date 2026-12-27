@@ -15,6 +15,10 @@ Both traced the redesigned circuit pin by pin and found the wiring correct.
 
 This does not replace a check of the finished wiring by a person.
 
+**Owner decision, 2026-12-27:** skip a fourth round. The round 3 fixes changed only test
+and assembly steps, not the wiring. Review the steps again together with the Pi test
+program, before any power-up.
+
 ## Round 1
 
 | # | Severity | Problem | Proposed fix |
