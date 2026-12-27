@@ -65,12 +65,30 @@ limits, expected readings and a series resistor (3, 5, 6, 7). The diagram was re
 | Minor | A clamped thermal switch may not warm enough | Unclamp it for the test |
 | Minor | The heat test conflicts with the software time limit | Separate 60 s mode |
 
+## Parts review
+
+A fresh review after exact parts were chosen for the relay, socket, buttons, fuse,
+holder, adapter and jack. It covered the whole circuit and guide, including the round 3
+fixes. It used a general agent told to follow the reviewer's instructions.
+**No blocker or major finding.** The four fixes below have not been re-reviewed.
+
+| Severity | Problem | Fix |
+| --- | --- | --- |
+| Minor | Tape may not hold the thermal switch on | Clamp only; check before each session |
+| Minor | The relay socket check could pass on wrong terminals | Also check 11 to 12 |
+| Minor | No expected reading in the crash test | Added |
+| Minor | Insulating pad missing from the parts list | Added |
+
+Not verified: Omron's socket drawing, the power jack's current rating, and the items
+below.
+
 ## Still not verified
 
 - Sensata's own 67L060 datasheet, and whether its metal tab is isolated. The guide now
   has a meter check.
 - The solenoid's maximum on-time, which Adafruit does not publish. Step 10 tests it.
-- The relay, buttons, fuse and adapter, which have no part numbers yet.
+- The relay, buttons, fuse and adapter. They had no part numbers in these rounds; see
+  the [demo guide](../../hardware/rig-01/demo.md) for the parts chosen afterwards.
 - The Pi test program, which is not written.
 - [Rig 01](../../hardware/rig-01/README.md), which needs the same changes.
 
