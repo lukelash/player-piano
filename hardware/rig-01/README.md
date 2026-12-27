@@ -1,9 +1,9 @@
 # Rig 01: single-key test rig
 
-**Status:** design for review. Not built. Parts: [bom.csv](../bom.csv), about $305
+**Status:** design for review. Not built. Parts: [bom.csv](../bom.csv), about $355
 including the demo parts.
 
-**Start with the [single-solenoid demo](demo.md),** which costs about $175 and needs
+**Start with the [single-solenoid demo](demo.md),** which costs about $225 and needs
 no Teensy. This page covers the full measuring rig that it grows into.
 
 Presses one white key on the Casio CTK-2500 to measure force, noise, timing and

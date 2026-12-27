@@ -1,12 +1,12 @@
 # Single-solenoid demo
 
-**Status:** design for review. Reviewed three times by an AI reviewer, but the last
-fixes have not been re-reviewed. Not built, simulated or checked by a person.
+**Status:** design for review. Its last AI review found no blocker or major problem.
+The Pi test program is not written, so steps 8 to 11 need another review with it. Not built, simulated or checked by a person.
 
 The smallest useful version of [rig 01](README.md): a Raspberry Pi Zero 2 W and one
 Adafruit 413 solenoid press one Casio key. No circuit board is soldered.
 
-**Parts:** rows marked `demo` in [bom.csv](../bom.csv), about $175 before shipping,
+**Parts:** rows marked `demo` in [bom.csv](../bom.csv), about $225 before shipping,
 tax and tools. Most prices are estimates. The Pi is already on hand; it also needs a
 microSD card, its own 5 V supply and header pins.
 
@@ -55,13 +55,18 @@ then.
 | MOSFET, IRLZ44N or IRLZ44 | 1.2 A, about 0.04 W | 55 or 60 V; 0.028 ohm at 5 V gate (IRLZ44) | [Vishay](https://www.vishay.com/docs/91328/irlz44.pdf) |
 | TC4468 driver | 5 V supply, 3.3 V inputs | 4.5 to 18 V; input on at 2.4 V | [Microchip](https://ww1.microchip.com/downloads/en/DeviceDoc/21425C.pdf) |
 | CD74HC4538 timer | 3.3 V; 0.7 x 1M x 0.22 uF = 0.15 s | 2 to 6 V; resistor 5k or more | [TI](https://www.ti.com/lit/ds/symlink/cd74hc4538.pdf) |
-| Thermal switch 67L060 | relay coil only, about 0.15 A | 0.5 A at 48 V DC; opens at 60 C, resets at 40 C | [Newark](https://www.newark.com/sensata-airpax/67l060/thermostat-bimetal-60-deg-to-220/dp/87W8359), read as a search summary |
-| Fuse | 1.3 A total | 2 A slow-blow | Calculated load |
+| Thermal switch 67L060 | relay coil only, about 0.044 A | 0.5 A at 48 V DC; opens at 60 C, resets at 40 C | [Newark](https://www.newark.com/sensata-airpax/67l060/thermostat-bimetal-60-deg-to-220/dp/87W8359), read as a search summary |
+| Fuse, 0218002 | 1.1 A total | 2 A slow-blow | Calculated load |
+| Adapter, GST60A12 | 1.1 A | 5 A; 12 V within 3%; shuts down and retries at 5.3 to 7.5 A | [Mean Well](https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF) |
+| Relay, G2R-2-S | contact 1.1 A; 0.044 A while idle | 3 A at 30 V DC inductive; 10 mA minimum at 5 V (reference); coil 275 ohm | [Omron](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2r.pdf), circuit-board versions of the same relay |
+| Stop, YW1B-V4E01R | 1.1 A | 4 A at 24 V DC, inductive | [IDEC](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6163/D004450YWapem.pdf) |
+| Start, YW1B-M1E10G | 0.044 A; 1.1 A if held | 8 A at 24 V DC | [Octopart](https://octopart.com/part/idec/YW1B-M1E10G), read as a search summary |
 | Diodes, SB560 | 12 V, about 1 A peak | 60 V, 5 A | [Vishay](https://www.vishay.com/docs/88721/sb520.pdf) |
 
 The timer's real delay may be about 25% either way, from part tolerances (estimate).
-Choose a relay whose coil draws 0.2 A or less, with **no internal diode**. If its socket
-has an 87a wire, insulate the end: it is live at 12 V whenever the relay is off.
+Buy the plain G2R-2-S relay, not a version with a built-in light or diode. A car relay
+is a poor substitute: the one checked ([Panasonic CB1](https://industry.panasonic.com/ac/cdn/e/control/relay/vehicle/catalog/discon2012e_cb.pdf))
+is meant to switch at least 1 A, but here the contact carries far less between notes.
 
 ## Assembly
 
@@ -70,6 +75,12 @@ has an 87a wire, insulate the end: it is live at 12 V whenever the relay is off.
 2. Join everything in the red zone with lever connectors and 18 AWG wire, including
    the MOSFET. **Do not run solenoid current through the breadboard.** The MOSFET's
    ground wire goes straight to the common ground junction.
+   Fit Stop and Start in the plastic box, using 22 mm (7/8 in) holes. They do not fit
+   panels thicker than 6 mm, so not the plywood.
+   **Relay socket:** use A1 and A2 for the coil, and 11 and 14 for the contact. These
+   numbers are the usual ones and were not confirmed on Omron's socket drawing. Before
+   wiring, plug in the relay and measure: about 275 ohms from A1 to A2, near 0 ohms from
+   11 to 12, and "OL" from 11 to 14. Leave 12 empty: it is live whenever the relay is off. 21, 22 and 24 are unused.
 3. Connect the 1k resistor directly between the MOSFET's gate and source legs, not on
    the breadboard. Keep the MOSFET's metal tab away from other wiring; it is live.
 4. Check both diodes. Diode 1's stripe faces point A. Diode 2's stripe faces the
@@ -81,8 +92,9 @@ has an 87a wire, insulate the end: it is live at 12 V whenever the relay is off.
 6. Keep the order shown: fuse, capacitor and its 2.2k drain, then Stop. After
    unplugging, wait 15 s for the capacitor to drain before touching the wiring.
 7. Measure from the thermal switch's metal tab to each of its leads: expect "OL". If
-   not, put a thin insulating pad under it. Then clamp or tape it flat against the
-   solenoid's metal frame.
+   not, put a thin insulating pad under it. Then clamp it flat against the solenoid's
+   metal frame. Do not rely on tape, which heat and shaking can loosen. Check that it
+   is tight before each session.
 8. Join all grounds. Power the Pi only from its own 5 V supply. **Never let 12 V
    touch the Pi.**
 9. Tug every wire gently. Check pin layouts against each part's datasheet.
@@ -107,8 +119,8 @@ fuse, in place of a current-limited bench supply. It limits a fault to 0.12 A. *
 only works while the 1000 uF capacitor is disconnected.**
 
 4. Plug in 12 V, with the Pi off. Expect about 11.5 V after the fuse and 0 V at A.
-5. Hold Start for a moment. Expect roughly 4 to 7 V at A, depending on the relay. If
-   it stays on, press Stop. Below 2 V means a short or a MOSFET that is on: unplug.
+5. Hold Start for a moment. Expect roughly 8 to 9 V at A. The relay may or
+   may not click and stay on; if it does, press Stop. Below 2 V means a short or a MOSFET that is on: unplug.
 6. Start the Pi, then repeat step 5. The reading must be the same.
 
 **Without the resistor.** Unplug and remove it. Connect the capacitor, + side to the
@@ -127,7 +139,8 @@ climbs toward 2.2k. From here on, wait 15 s after unplugging before touching wir
    - *Timer.* While the program holds the solenoid on at low power, pull the heartbeat
      wire off Pi pin 11, touching nothing else. The solenoid must release almost at
      once. TC4468 pin 1 must still show a voltage, which proves that the timer did it
-     and not a lost strength signal. Press Stop before refitting the wire.
+     and not a lost strength signal. Expect about 3.3 V times the strength setting:
+     about 0.7 V at 20%. Press Stop before refitting the wire.
    - *Program.* Hold the solenoid on again, then kill the program without letting it
      clean up. The solenoid must turn off almost at once.
 10. **Force, then heat.**
