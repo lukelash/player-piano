@@ -5,6 +5,7 @@
 | Coil overheating or fire if a drive stays on | Hardware-independent on-time limit, thermal cutoff, fused supply |
 | MOSFET fails shorted | Fuse per driver bank; main supply switch within reach |
 | Inductive voltage spikes | Flyback path on every coil |
+| Charge stored in the supply capacitor | Stop button placed after the capacitor; drain resistor across it |
 | Mains voltage | Enclosed, certified supply; no exposed mains wiring |
 | Pinched fingers | Low-force limit during setup; cover over moving parts |
 | Piano damage | Felt contact pads, travel stops, force limit |

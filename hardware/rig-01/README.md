@@ -113,6 +113,10 @@ plunger. The rod extends 28.6 mm from the body's shoulder when fully powered.
 - Tape the thermal switch firmly to the coil. It cuts coil power if the software
   fails with the output on.
 - The current sensor sits inside the diode loop so it reads true coil current.
+- The stop button comes after the 1000 uF capacitor, so pressing it cuts the coil off
+  from the stored charge as well as the supply. The 2.2k, 1/2 W resistor drains the
+  capacitor after unplugging: to about 1 V in 6 s from 12 V, or 7 s from 24 V
+  (calculated). Wait 15 s before touching the wiring.
 - Mount the optical sensor about 4 mm above the key at rest, 3/4 in behind the
   front edge, over a matte white label. Shade it from room light. Adjust the 2.2k
   resistor if the reading saturates or is too small.

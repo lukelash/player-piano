@@ -21,5 +21,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Rig 01 and demo: the stop button now also isolates the supply capacitor, which has a
+  drain resistor.
 - Playback is limited to stored files (decision 0003).
 - TP-001 is split into bench and acoustic stages.

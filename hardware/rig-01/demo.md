@@ -35,10 +35,13 @@ solenoid, driver parts, power parts and frame carry over.
    from the solenoid, which shakes.
 4. Turn the diode's stripe toward the thermal switch. Reversed, it shorts the supply
    when the MOSFET turns on.
-5. Tape the thermal switch firmly to the solenoid's coil.
-6. Join all grounds. Power the Pi only from its own 5 V supply. **Never let 12 V
+5. Keep the order shown: fuse, capacitor and its 2.2k drain resistor, then the stop
+   button. Pressing stop then cuts off the stored charge too. After unplugging, wait
+   15 s for the capacitor to drain before touching the wiring.
+6. Tape the thermal switch firmly to the solenoid's coil.
+7. Join all grounds. Power the Pi only from its own 5 V supply. **Never let 12 V
    touch the Pi.**
-7. Tug every wire gently. Check pin layouts against each part's datasheet.
+8. Tug every wire gently. Check pin layouts against each part's datasheet.
 
 ## First power-up
 

@@ -4,30 +4,31 @@
 <text x="30" y="36" font-size="21" class="h">Single-solenoid demo: Raspberry Pi, no soldered circuit board</text>
 <text x="30" y="62"><tspan fill="#c0392b">Red: 12 V solenoid power</tspan><tspan dx="18">Black: ground</tspan><tspan dx="18" fill="#2563a8">Blue: control, 5 V or less</tspan><tspan dx="18">Wires join only at dots.</tspan></text>
 <rect x="195" y="88" width="865" height="280" rx="8" fill="#fdf1ef"/><text x="208" y="110" class="h" fill="#c0392b">Lever connectors and 18 AWG wire</text>
-<rect x="345" y="385" width="580" height="215" rx="8" fill="#eef4fb"/><text x="415" y="592" class="h" fill="#2563a8">Breadboard</text>
+<rect x="420" y="385" width="505" height="215" rx="8" fill="#eef4fb"/><text x="540" y="592" class="h" fill="#2563a8">Breadboard</text>
 <!-- power path -->
-<path class="p" d="M170 170H210M330 170H370M480 170H560M690 170H790M930 170H1000V400"/>
-<path class="p" d="M520 170V250M735 170V330H845M885 330H1000"/>
-<g fill="#c0392b"><circle cx="520" cy="170" r="5"/><circle cx="735" cy="170" r="5"/><circle cx="1000" cy="330" r="5"/></g>
+<path class="p" d="M170 170H200M310 170H420M530 170H560M690 170H790M930 170H1000V400"/>
+<path class="p" d="M365 170V250M365 225H240V250M735 170V330H845M885 330H1000"/>
+<g fill="#c0392b"><circle cx="365" cy="170" r="5"/><circle cx="365" cy="225" r="5"/><circle cx="735" cy="170" r="5"/><circle cx="1000" cy="330" r="5"/></g>
 <path d="M885 316V344L847 330z" fill="#333"/><path d="M845 315V345" stroke="#333" stroke-width="5"/>
 <text x="865" y="306" class="t">SB560 diode</text><text x="865" y="361" class="t n">stripe on this (left) side</text>
 <g class="t">
 <rect class="b" x="40" y="135" width="130" height="70"/><text x="105" y="165" class="h">12 V adapter</text><text x="105" y="185" class="n">3 A, into barrel jack</text>
-<rect class="b" x="210" y="135" width="120" height="70"/><text x="270" y="165" class="h">Stop button</text><text x="270" y="185" class="n">normally closed</text>
-<rect class="b" x="370" y="135" width="110" height="70"/><text x="425" y="165" class="h">Fuse</text><text x="425" y="185" class="n">1.5 A slow-blow</text>
+<rect class="b" x="200" y="135" width="110" height="70"/><text x="255" y="165" class="h">Fuse</text><text x="255" y="185" class="n">1.5 A slow-blow</text>
+<rect class="b" x="420" y="135" width="110" height="70"/><text x="475" y="165" class="h">Stop button</text><text x="475" y="185" class="n">normally closed</text>
 <rect class="b" x="560" y="135" width="130" height="70"/><text x="625" y="165" class="h">Thermal switch</text><text x="625" y="185" class="n">60 C, taped to coil</text>
 <rect class="b" x="790" y="135" width="140" height="70"/><text x="860" y="165" class="h">Solenoid</text><text x="860" y="185" class="n">Adafruit 413, 12 V</text>
-<rect class="b" x="455" y="250" width="130" height="55"/><text x="520" y="273">1000 uF 50 V</text><text x="520" y="292" class="n">+ side to red</text>
+<rect class="b" x="305" y="250" width="120" height="55"/><text x="365" y="273">1000 uF 50 V</text><text x="365" y="292" class="n">+ side to red</text>
+<rect class="b" x="205" y="250" width="75" height="55"/><text x="242" y="273">2.2k</text><text x="242" y="292" class="n">1/2 W drain</text>
 </g>
 <!-- grounds -->
-<path class="g" d="M105 205V235H22V730H1060M520 305V730M260 540H310V730M400 555V730M685 530V730M915 575V730M1000 490V730"/>
-<g fill="#222"><circle cx="310" cy="730" r="5"/><circle cx="400" cy="730" r="5"/><circle cx="520" cy="730" r="5"/><circle cx="685" cy="730" r="5"/><circle cx="915" cy="730" r="5"/><circle cx="1000" cy="730" r="5"/></g>
+<path class="g" d="M105 205V235H22V730H1060M365 305V730M240 305V335H365M260 540H310V730M470 555V730M685 530V730M915 575V730M1000 490V730"/>
+<g fill="#222"><circle cx="310" cy="730" r="5"/><circle cx="365" cy="730" r="5"/><circle cx="365" cy="335" r="5"/><circle cx="470" cy="730" r="5"/><circle cx="685" cy="730" r="5"/><circle cx="915" cy="730" r="5"/><circle cx="1000" cy="730" r="5"/></g>
 <text x="540" y="757" class="t">Common ground: every black wire connects here</text>
 <!-- control -->
-<path class="s" d="M260 420H600M260 470H600M400 470V525M770 445H810M880 445H940M915 445V545"/>
-<circle cx="400" cy="470" r="5" fill="#2563a8"/><circle cx="915" cy="445" r="5" fill="#2563a8"/>
+<path class="s" d="M260 420H600M260 470H600M470 470V525M770 445H810M880 445H940M915 445V545"/>
+<circle cx="470" cy="470" r="5" fill="#2563a8"/><circle cx="915" cy="445" r="5" fill="#2563a8"/>
 <g class="t">
-<rect class="b" x="365" y="525" width="70" height="30"/><text x="400" y="545">10k</text>
+<rect class="b" x="435" y="525" width="70" height="30"/><text x="470" y="545">10k</text>
 <rect class="b" x="810" y="430" width="70" height="30"/><text x="845" y="450">22 ohm</text>
 <rect class="b" x="880" y="545" width="70" height="30"/><text x="915" y="565">10k</text>
 </g>
