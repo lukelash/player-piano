@@ -35,4 +35,6 @@ order: quiet, consistent, efficient. Status and next steps: [roadmap](docs/roadm
 - Playback is from stored files only. Live MIDI input is out of scope.
 - The owner already has a Raspberry Pi Zero 2 and basic workshop tools. Do not
   assume a 3D printer.
+- The first build is the [single-solenoid demo](hardware/rig-01/demo.md): Raspberry Pi
+  only, no soldered board. The Teensy and Ledex are later upgrades.
 - Coil power must be cut by hardware that works without the software.

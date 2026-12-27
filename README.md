@@ -19,6 +19,7 @@ single-key test rig in [TP-001](docs/test-plans/TP-001-single-key-actuator.md).
 | [Decisions](docs/decisions/) | Design decisions and their reasons |
 | [Sub-projects](docs/sub-projects.md) | Major parts of the work and their technologies |
 | [Rig 01](hardware/rig-01/README.md) | Single-key rig design |
+| [Single-solenoid demo](hardware/rig-01/demo.md) | First build: Raspberry Pi and one solenoid |
 | [Test instrument](docs/analysis/test-instrument.md) | Casio measurements and press point |
 | [Cost](docs/analysis/cost.md) | 12-key estimate |
 | [Test plans](docs/test-plans/) | Repeatable procedures and pass criteria |

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 800" font-family="Arial, sans-serif" font-size="14">
+<rect width="1420" height="800" fill="#fff"/>
+<style>.b{fill:#fff;stroke:#333;stroke-width:1.5}.p{stroke:#c0392b;stroke-width:3;fill:none}.g{stroke:#222;stroke-width:3;fill:none}.s{stroke:#2563a8;stroke-width:2.5;fill:none}.t{text-anchor:middle}.n{font-size:12px;fill:#444}.h{font-weight:bold}</style>
+<text x="30" y="36" font-size="21" class="h">Single-solenoid demo: Raspberry Pi, no soldered circuit board</text>
+<text x="30" y="62"><tspan fill="#c0392b">Red: 12 V solenoid power</tspan><tspan dx="18">Black: ground</tspan><tspan dx="18" fill="#2563a8">Blue: control, 5 V or less</tspan><tspan dx="18">Wires join only at dots.</tspan></text>
+<rect x="195" y="88" width="865" height="280" rx="8" fill="#fdf1ef"/><text x="208" y="110" class="h" fill="#c0392b">Lever connectors and 18 AWG wire</text>
+<rect x="345" y="385" width="580" height="215" rx="8" fill="#eef4fb"/><text x="415" y="592" class="h" fill="#2563a8">Breadboard</text>
+<!-- power path -->
+<path class="p" d="M170 170H210M330 170H370M480 170H560M690 170H790M930 170H1000V400"/>
+<path class="p" d="M520 170V250M735 170V330H845M885 330H1000"/>
+<g fill="#c0392b"><circle cx="520" cy="170" r="5"/><circle cx="735" cy="170" r="5"/><circle cx="1000" cy="330" r="5"/></g>
+<path d="M885 316V344L847 330z" fill="#333"/><path d="M845 315V345" stroke="#333" stroke-width="5"/>
+<text x="865" y="306" class="t">SB560 diode</text><text x="865" y="361" class="t n">stripe on this (left) side</text>
+<g class="t">
+<rect class="b" x="40" y="135" width="130" height="70"/><text x="105" y="165" class="h">12 V adapter</text><text x="105" y="185" class="n">3 A, into barrel jack</text>
+<rect class="b" x="210" y="135" width="120" height="70"/><text x="270" y="165" class="h">Stop button</text><text x="270" y="185" class="n">normally closed</text>
+<rect class="b" x="370" y="135" width="110" height="70"/><text x="425" y="165" class="h">Fuse</text><text x="425" y="185" class="n">1.5 A slow-blow</text>
+<rect class="b" x="560" y="135" width="130" height="70"/><text x="625" y="165" class="h">Thermal switch</text><text x="625" y="185" class="n">60 C, taped to coil</text>
+<rect class="b" x="790" y="135" width="140" height="70"/><text x="860" y="165" class="h">Solenoid</text><text x="860" y="185" class="n">Adafruit 413, 12 V</text>
+<rect class="b" x="455" y="250" width="130" height="55"/><text x="520" y="273">1000 uF 50 V</text><text x="520" y="292" class="n">+ side to red</text>
+</g>
+<!-- grounds -->
+<path class="g" d="M105 205V235H22V730H1060M520 305V730M260 540H310V730M400 555V730M685 530V730M915 575V730M1000 490V730"/>
+<g fill="#222"><circle cx="310" cy="730" r="5"/><circle cx="400" cy="730" r="5"/><circle cx="520" cy="730" r="5"/><circle cx="685" cy="730" r="5"/><circle cx="915" cy="730" r="5"/><circle cx="1000" cy="730" r="5"/></g>
+<text x="540" y="757" class="t">Common ground: every black wire connects here</text>
+<!-- control -->
+<path class="s" d="M260 420H600M260 470H600M400 470V525M770 445H810M880 445H940M915 445V545"/>
+<circle cx="400" cy="470" r="5" fill="#2563a8"/><circle cx="915" cy="445" r="5" fill="#2563a8"/>
+<g class="t">
+<rect class="b" x="365" y="525" width="70" height="30"/><text x="400" y="545">10k</text>
+<rect class="b" x="810" y="430" width="70" height="30"/><text x="845" y="450">22 ohm</text>
+<rect class="b" x="880" y="545" width="70" height="30"/><text x="915" y="565">10k</text>
+</g>
+<rect class="b" x="600" y="395" width="170" height="135"/>
+<text x="608" y="425">6: VDD</text><text x="608" y="475">2: IN A</text><text x="762" y="450" text-anchor="end">OUT A: 7</text>
+<text x="700" y="413" class="h t">TC4427A</text><text x="685" y="497" class="t n">1 uF between pins 6 and 3</text><text x="685" y="518" class="t n">3: GND, joined to 4: IN B</text>
+<rect class="b" x="940" y="400" width="120" height="90"/><text x="1000" y="420" class="t">D (drain)</text><text x="947" y="450">G</text><text x="1012" y="450" class="h t">IRLZ44N</text><text x="1000" y="480" class="t">S (source)</text>
+<rect class="b" x="60" y="385" width="200" height="190"/><text x="72" y="450" class="h">Raspberry</text><text x="72" y="468" class="h">Pi Zero 2 W</text>
+<g text-anchor="end"><text x="253" y="425">5 V, pin 2</text><text x="253" y="475">GPIO18, pin 12</text><text x="253" y="545">GND, pin 6</text></g>
+<rect class="b" x="60" y="620" width="200" height="55"/><text x="160" y="643" class="t h">Pi's own 5 V supply</text><text x="160" y="662" class="t n">micro-USB, never from 12 V</text>
+<path class="s" d="M160 620V575"/>
+<!-- side view -->
+<g transform="translate(1100 0)"><rect x="0" y="88" width="300" height="585" rx="8" fill="#f6f6f3"/><text x="150" y="112" class="t h">Side view (not to scale)</text>
+<rect x="40" y="135" width="60" height="190" fill="#e6c999" stroke="#333"/><text x="70" y="158" class="t n">wood</text><text x="70" y="173" class="t n">frame</text>
+<rect x="100" y="185" width="8" height="120" fill="#555"/><rect x="108" y="190" width="70" height="110" fill="#c9d1d9" stroke="#333"/><text x="143" y="241" class="t h">Solenoid</text><text x="143" y="258" class="t n">body</text>
+<rect x="137" y="300" width="12" height="50" fill="#8a939c" stroke="#333"/><rect x="133" y="350" width="20" height="50" fill="#e6c999" stroke="#333"/><rect x="129" y="400" width="28" height="14" fill="#3b8f5a" stroke="#333"/>
+<rect x="60" y="418" width="225" height="26" fill="#fff" stroke="#333"/><text x="215" y="436" class="t">Casio white key</text>
+<path d="M95 345V395M88 385L95 397L102 385" stroke="#c0392b" stroke-width="3" fill="none"/><text x="86" y="372" text-anchor="end" fill="#c0392b" class="n">pushes</text><text x="86" y="387" text-anchor="end" fill="#c0392b" class="n">down</text>
+<path d="M108 210H100M190 225H178" stroke="#777"/><text x="194" y="229" class="n">thermal switch</text><rect x="178" y="215" width="9" height="20" fill="#c0392b"/>
+<text x="112" y="180" class="n">thin rubber behind body</text>
+<text x="163" y="330" class="n">push rod</text><text x="163" y="380" class="n">wood dowel</text><text x="163" y="411" class="n">felt tip</text>
+<path d="M60 450V480M143 418V480M60 470H143" stroke="#777" fill="none"/><text x="102" y="498" class="t n">1 3/4 in</text><text x="102" y="513" class="t n">from front edge</text>
+<text x="18" y="550" class="n">Power on: the rod pushes the key down.</text><text x="18" y="570" class="n">Power off: the spring lifts the rod.</text>
+<text x="18" y="600" class="n">Add a lower stop so the rod cannot push</text><text x="18" y="617" class="n">the key past its natural bottom.</text></g>
+</svg>
