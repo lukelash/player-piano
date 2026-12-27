@@ -41,13 +41,15 @@ weighted keys before stages 1a and 1c, or for 88 keys before stage 2.
 | C | Direct-drive brushless gimbal motor with a short lever |
 
 A1 to A3 use the same solenoid, so they show what damping and feedback each add.
+On rig 01, compare the Adafruit 413 and Ledex 195207-228 in configuration A2, then
+run A1 and A3 with the better one.
 
 ## Equipment
 
 - Stage 1: weighted test lever and the electronic keyboard
 - Stage 2: one piano key and its complete action, on a piano or a bench model
 - Rigid frame that isolates the actuator from the piano case
-- Current-limited 24 V supply, driver with current sensing, microcontroller
+- Current-limited supply matched to the solenoid (12 V or 24 V), driver with current sensing, microcontroller
 - Position sensors on the key and the plunger, thermocouple, and a microphone fixed 1 m away
 
 Record the keyboard's headphone output directly for note timing. This leaves the microphone free to capture mechanism noise.

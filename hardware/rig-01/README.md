@@ -1,6 +1,6 @@
 # Rig 01: single-key test rig
 
-**Status:** design for review. Not built. Parts: [bom.csv](../bom.csv), about $215.
+**Status:** design for review. Not built. Parts: [bom.csv](../bom.csv), about $264.
 
 Presses one white key on the Casio CTK-2500 to measure force, noise, timing and
 repeatability. Design basis: [test instrument](../../docs/analysis/test-instrument.md).
@@ -36,7 +36,23 @@ Carrier: 3/4 in plywood, 4 x 8 in.
 
 **Check the solenoid against its drawing before drilling the carrier.**
 
-## Solenoid
+## Solenoids
+
+The rig compares two solenoids, one fitted at a time. The reasons are in
+[actuator selection](../../docs/analysis/actuator-selection.md).
+
+| | Adafruit 413 | Ledex 195207-228 |
+| --- | --- | --- |
+| Supply | **12 V only** | 24 V to strike, 12 V equivalent or less to hold |
+| Coil current | about 1 A | 1.25 A at 24 V, 0.63 A at 12 V |
+| On-time limit | 50% duty | 25% duty and 32 s at 24 V; unlimited at 12 V |
+| Force near the start | 6 N | 7.4 N at 9.5 mm, 24 V |
+| Return spring | Fitted | None; must be added |
+
+Label each adapter, and each solenoid's leads, with its voltage. Both adapters fit
+the same jack, so check the label and measure the voltage at every change.
+
+### Adafruit 413
 
 [Adafruit 413](https://www.adafruit.com/product/413), 12 V version. From its
 [drawing](https://media.digikey.com/pdf/Data%20Sheets/Adafruit%20PDFs/413_Web.pdf):
@@ -61,13 +77,32 @@ Carrier: 3/4 in plywood, 4 x 8 in.
 5. Limit downward travel with a stop, so that it cannot push the key past its
    natural bottom.
 
+### Ledex 195207-228
+
+From its [datasheet](https://assets.rs-online.com/v1698862038/Datasheets/03e21462ff9ae95b3410a27c0fc7c6db.pdf):
+26 mm diameter, 52 mm long, 3/4-16 threaded nose, 3.2 mm (1/8 in) push rod, 34 g
+plunger. The rod extends 28.6 mm from the body's shoulder when fully powered.
+
+1. Bolt it, rod down, through a 3/4 in hole in an angle bracket on the carrier,
+   using its hex nut.
+2. **Add a return spring.** Without one, the plunger's weight rests on the key. Fit
+   a shaft collar to the rod and run a light spring or rubber band from it up to
+   the carrier. It must lift the plunger, collar and tip, about 0.5 N or a little
+   more (estimate). Every extra newton is lost from the strike.
+3. Add a soft upper stop, so the spring cannot pull the plunger out of the back or
+   allow more than 10 mm of travel.
+4. Extend the rod with a drilled dowel and felt tip, and add a lower stop, as above.
+
 ![Wiring](wiring.svg)
 
 ## Wiring notes
 
-- **The Teensy's pins accept at most 3.3 V.** Never connect 5 V or 12 V to them.
-- Power the Teensy from USB. Do not connect the 12 V supply to it.
-- **Do not use a 24 V supply.** It would push about 2 A through this 12 V coil.
+- **The Teensy's pins accept at most 3.3 V.** Never connect 5 V, 12 V or 24 V to them.
+- Power the Teensy from USB. Do not connect the coil supply to it.
+- **Never use the 24 V supply with the Adafruit 413.** It would push about 2 A
+  through its 12 V coil.
+- The same circuit serves both solenoids. The 1.5 A fuse does not protect the Ledex
+  from staying on at 24 V; the time limit and thermal switch do.
 - The diode's stripe goes to node A. Reversed, it shorts the supply when the
   MOSFET turns on.
 - Both 10k resistors to ground keep the solenoid off while the Teensy starts.
@@ -82,15 +117,17 @@ Carrier: 3/4 in plywood, 4 x 8 in.
 
 ## First power-up
 
-Do these in order, and stop if any check fails.
+Do these in order for each solenoid, and stop if any check fails. Start with the
+Adafruit 413 on 12 V.
 
-1. With power off, use the multimeter to check that 12 V and ground are not shorted.
-2. Connect 12 V only. The solenoid must stay off.
+1. With power off, use the multimeter to check that coil power and ground are not shorted.
+2. Connect the matching coil supply only and measure its voltage. The solenoid must stay off.
 3. Press the stop button. Voltage after the button must fall to zero.
 4. Connect USB. The solenoid must still stay off through a Teensy restart.
 5. **Away from the keyboard,** pulse the coil at low power for 50 ms.
 6. Hold the coil on at increasing power and record current and temperature. Confirm
-   that the thermal switch opens. Never leave it unattended.
+   that the thermal switch opens. Never leave it unattended. Keep the Ledex at 50%
+   PWM or less here: its 24 V limit is 32 s, which may be too quick for the switch.
 7. Press on a kitchen scale raised on blocks. Record force every 1 mm of stroke.
    Look for 600 g or more at the start.
 8. Only then place the rig over the Casio, starting at low power.

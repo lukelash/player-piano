@@ -14,6 +14,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Casio measurements and press-point sizing tool.
 - Decisions 0004 to 0007, sub-projects, cost estimate and standalone playback
   requirements.
+- `CLAUDE.md`, with working instructions for Claude sessions.
+- Ledex 195207-228 as a second test solenoid for rig 01, with search findings.
 - Prior-art review, with a release-noise requirement and test.
 
 ### Changed

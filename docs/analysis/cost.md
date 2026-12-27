@@ -11,6 +11,8 @@ See the itemized [parts list](../../hardware/bom.csv).
 Based on the JF-1039B at 24 V. With the Adafruit 413, 14 solenoids cost about $188 at
 the 10-unit price of $13.46, near the top of the range, and 12 at once need about
 12 A at 12 V (144 W).
+With the Ledex 195207-228, 14 cost about $500 to $600 at single-unit prices of $36
+to $43, and 12 striking at once need about 15 A at 24 V (360 W).
 
 | Part | Estimate | Basis |
 | --- | --- | --- |
