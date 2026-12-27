@@ -1,9 +1,9 @@
 # Rig 01: single-key test rig
 
-**Status:** design for review. Not built. Parts: [bom.csv](../bom.csv), about $286
+**Status:** design for review. Not built. Parts: [bom.csv](../bom.csv), about $305
 including the demo parts.
 
-**Start with the [single-solenoid demo](demo.md),** which costs about $156 and needs
+**Start with the [single-solenoid demo](demo.md),** which costs about $175 and needs
 no Teensy. This page covers the full measuring rig that it grows into.
 
 Presses one white key on the Casio CTK-2500 to measure force, noise, timing and
@@ -100,6 +100,11 @@ plunger. The rod extends 28.6 mm from the body's shoulder when fully powered.
 ![Wiring](wiring.svg)
 
 ## Wiring notes
+
+**Do not build this circuit yet.** It predates the review of the demo and lacks its
+heartbeat timer, latching relay and gate resistor at the MOSFET. The parts list has
+changed to match the demo. Carry those changes over, with a 24 V relay for the Ledex,
+and review the result first.
 
 - **The Teensy's pins accept at most 3.3 V.** Never connect 5 V, 12 V or 24 V to them.
 - Power the Teensy from USB. Do not connect the coil supply to it.
