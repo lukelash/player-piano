@@ -1,11 +1,21 @@
 # Electrical review: single-solenoid demo
 
 **Date:** 2026-12-27. **Reviewer:** `electrical-reviewer` instructions, run by an AI
-agent. **Verdict: build after fixes.** All findings are open.
+agent. **Latest verdict (round 3): build after fixes.** No blockers in any round. All
+findings have been addressed, but **the round 3 fixes have not been re-reviewed**.
+
+| Round | Blocker | Major | Minor | State |
+| --- | --- | --- | --- | --- |
+| 1 | 0 | 4 | 4 | Fixed; checked in rounds 2 and 3 |
+| 2 | 0 | 3 | 4 | Fixed; checked in round 3 |
+| 3 | 0 | 1 | 4 | Fixed; not re-reviewed |
+
+Rounds 2 and 3 each used a fresh reviewer that was not told about earlier findings.
+Both traced the redesigned circuit pin by pin and found the wiring correct.
 
 This does not replace a check of the finished wiring by a person.
 
-## Open findings
+## Round 1
 
 | # | Severity | Problem | Proposed fix |
 | --- | --- | --- | --- |
@@ -22,8 +32,43 @@ Number 4 was listed as unverified in this review, and rated major in the review 
 test copy. Findings 1, 2, 3, 4 and 6 also apply, wholly or partly, to
 [rig 01](../../hardware/rig-01/README.md), which has not been reviewed.
 
-Not verified: no manufacturer datasheet PDF could be read, so part figures came from
+Not verified in round 1: no manufacturer datasheet PDF could be read, so part figures came from
 search summaries and third-party pages.
+
+**What was done:** a heartbeat timer (2), a relay that latches off when the thermal
+switch opens (2, 4), a 1k gate resistor at the MOSFET (1), and new power-up steps with
+limits, expected readings and a series resistor (3, 5, 6, 7). The diagram was redrawn (8).
+
+## Round 2
+
+| Severity | Problem | Fix |
+| --- | --- | --- |
+| Major | The charged capacitor bypassed the 100 ohm safety resistor | Capacitor disconnected for the first tests |
+| Major | A reversed Diode 1 passed every check before the first pulse | Diode-mode test before power |
+| Major | The heat test was too gentle and did not expect the cutoff to trip | Full-power bouts, a trip range and stop limits |
+| Minor | Relay may latch unexpectedly in the resistor test | Removed by the capacitor fix; instruction added |
+| Minor | Relay polarity and internal diode not specified | Terminals labelled; no internal diode |
+| Minor | Fuse protection overstated | Reworded |
+| Minor | Holding Start defeats the cutoff; heartbeat source not specified | Both documented |
+
+## Round 3
+
+| Severity | Problem | Fix |
+| --- | --- | --- |
+| Major | The crash test could pass with a dead timer | Pull the heartbeat wire while the strength signal continues |
+| Minor | Diode 2 was checked too late | Moved to assembly |
+| Minor | A 50 ms reading cannot be seen on a meter | Read during 2 s holds |
+| Minor | A clamped thermal switch may not warm enough | Unclamp it for the test |
+| Minor | The heat test conflicts with the software time limit | Separate 60 s mode |
+
+## Still not verified
+
+- Sensata's own 67L060 datasheet, and whether its metal tab is isolated. The guide now
+  has a meter check.
+- The solenoid's maximum on-time, which Adafruit does not publish. Step 10 tests it.
+- The relay, buttons, fuse and adapter, which have no part numbers yet.
+- The Pi test program, which is not written.
+- [Rig 01](../../hardware/rig-01/README.md), which needs the same changes.
 
 ## Test of the reviewer
 
