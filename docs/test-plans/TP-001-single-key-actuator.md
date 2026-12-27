@@ -5,24 +5,30 @@
 ## Stages
 
 The available test instrument is a Casio CTK-2500 with unweighted keys, no MIDI
-output and a 6.3 mm headphone jack. We assume it is not touch-sensitive. It cannot represent the load of an acoustic key, so testing is
+output, a 6.3 mm headphone jack and one volume for any press. It cannot represent the load of an acoustic key, so testing is
 split:
 
 | Stage | Load | What it can settle |
 | --- | --- | --- |
 | 1a | Weighted test lever | Force, control, heat, repetition, noise comparison |
 | 1b | Electronic keyboard | Contact, fit, timing, repetition, mechanism noise |
+| 1c | Weighted digital piano with MIDI | Force on weighted keys, loudness control |
 | 2 | Real acoustic key and action | Loudness, noise and consistency requirements |
+
+Run 1b first, on [rig 01](../../hardware/rig-01/README.md). Run 1a before buying
+actuators for weighted keys.
 
 **Weighted test lever:** a pivoted key-sized lever with 10 mm travel, felt stops,
 about 0.5 N resting resistance and an effective mass of about 0.43 kg at the
 contact point. That matches the sizing model without the actuator. It does not
 reproduce hammer release, so it cannot replace stage 2.
 
-Limit force on the electronic keyboard: start at 2 N and use a firm travel stop.
+Limit force on the electronic keyboard: start at 2 N, do not exceed 6 N, and use a
+firm travel stop.
 Its unweighted keys are not built for the forces an acoustic key needs.
 
-Stage 1 may eliminate candidates. Do not buy parts for 12 or 88 keys before stage 2.
+Stage 1b is enough to buy 12 actuators for the Casio. Do not buy actuators for 12
+weighted keys before stages 1a and 1c, or for 88 keys before stage 2.
 
 ## Candidates
 
@@ -35,13 +41,15 @@ Stage 1 may eliminate candidates. Do not buy parts for 12 or 88 keys before stag
 | C | Direct-drive brushless gimbal motor with a short lever |
 
 A1 to A3 use the same solenoid, so they show what damping and feedback each add.
+On rig 01, compare the Adafruit 413 and Ledex 195207-228 in configuration A2, then
+run A1 and A3 with the better one.
 
 ## Equipment
 
 - Stage 1: weighted test lever and the electronic keyboard
 - Stage 2: one piano key and its complete action, on a piano or a bench model
 - Rigid frame that isolates the actuator from the piano case
-- Current-limited 24 V supply, driver with current sensing, microcontroller
+- Current-limited supply matched to the solenoid (12 V or 24 V), driver with current sensing, microcontroller
 - Position sensors on the key and the plunger, thermocouple, and a microphone fixed 1 m away
 
 Record the keyboard's headphone output directly for note timing. This leaves the microphone free to capture mechanism noise.

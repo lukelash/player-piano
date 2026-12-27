@@ -1,6 +1,6 @@
 # 0002: Select the actuator by measurement
 
-**Status:** proposed
+**Status:** accepted
 
 ## Context
 

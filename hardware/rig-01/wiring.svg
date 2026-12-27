@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Arial, sans-serif" font-size="14">
+<rect width="1200" height="760" fill="#fff"/>
+<style>.b{fill:#f4f6f8;stroke:#333;stroke-width:1.5}.p{stroke:#c0392b;stroke-width:3;fill:none}.g{stroke:#222;stroke-width:3;fill:none}.s{stroke:#2563a8;stroke-width:2;fill:none}.t{text-anchor:middle}</style>
+<text x="30" y="34" font-size="20" font-weight="bold">Rig 01: wiring</text>
+<text x="30" y="56"><tspan fill="#c0392b">Red: coil power, 12 V or 24 V</tspan>   <tspan>Black: ground</tspan>   <tspan fill="#2563a8">Blue: signals, 3.3 V or 5 V</tspan></text>
+<!-- power row y=130 -->
+<path class="p" d="M160 130H200M300 130H435M530 130H550M660 130H760M880 130H960"/>
+<g class="t">
+<rect class="b" x="40" y="100" width="120" height="60"/><text x="100" y="126">12 V: Adafruit</text><text x="100" y="146">24 V: Ledex</text>
+<rect class="b" x="200" y="100" width="100" height="60"/><text x="250" y="126">Fuse</text><text x="250" y="146">1.5 A slow</text>
+<rect class="b" x="435" y="100" width="95" height="60"/><text x="482" y="126">Stop button</text><text x="482" y="146">(NC)</text>
+<rect class="b" x="550" y="100" width="110" height="60"/><text x="605" y="126">Thermal sw.</text><text x="605" y="146">60 C, on coil</text>
+<rect class="b" x="760" y="100" width="120" height="60"/><text x="820" y="126">INA260</text><text x="820" y="146">IN+      IN-</text>
+<rect class="b" x="960" y="100" width="120" height="60"/><text x="1020" y="135">Solenoid coil</text>
+<rect class="b" x="350" y="200" width="120" height="50"/><text x="410" y="221">1000 uF 50 V</text><text x="410" y="240">+ to top</text>
+<rect class="b" x="230" y="200" width="90" height="50"/><text x="275" y="221">2.2k 1/2 W</text><text x="275" y="240">drain</text>
+</g>
+<path class="p" d="M410 130V200M410 180H275V200"/><circle cx="410" cy="130" r="5" fill="#c0392b"/><circle cx="410" cy="180" r="5" fill="#c0392b"/>
+<path class="g" d="M410 250V700M275 250V275H410"/><circle cx="410" cy="275" r="5" fill="#222"/>
+<path class="p" d="M1080 130H1130V330"/>
+<!-- diode -->
+<circle cx="710" cy="130" r="5" fill="#c0392b"/><circle cx="1130" cy="270" r="5" fill="#c0392b"/><text x="718" y="118" font-weight="bold">A</text>
+<path class="p" d="M710 130V270H870M910 270H1130"/>
+<path d="M910 256V284L872 270z" fill="#333"/><path d="M870 256V284" stroke="#333" stroke-width="4"/>
+<text x="835" y="308">SB560 diode: stripe (cathode) to node A</text>
+<!-- mosfet -->
+<g class="t"><rect class="b" x="1070" y="330" width="120" height="80"/><text x="1130" y="352">D</text><text x="1140" y="374">IRLZ44N</text><text x="1082" y="376">G</text><text x="1130" y="402">S</text></g>
+<path class="g" d="M1130 410V700"/>
+<!-- driver -->
+<g class="t"><rect class="b" x="740" y="340" width="130" height="90"/><text x="805" y="364">TC4427A</text><text x="805" y="384">VDD = 5 V</text><text x="805" y="404">IN A     OUT A</text><text x="805" y="422" font-size="12">IN B to ground</text>
+<rect class="b" x="940" y="358" width="70" height="28"/><text x="975" y="377">22 ohm</text>
+<rect class="b" x="1000" y="470" width="70" height="28"/><text x="1035" y="489">10k</text>
+<rect class="b" x="620" y="470" width="70" height="28"/><text x="655" y="489">10k</text></g>
+<path class="s" d="M870 372H940M1010 372H1070M1035 372V470M390 400H740M655 400V470"/>
+<circle cx="1035" cy="372" r="4" fill="#2563a8"/><circle cx="655" cy="400" r="4" fill="#2563a8"/>
+<path class="g" d="M1035 498V700M655 498V700M805 430V700"/>
+<path class="s" d="M390 360H740"/>
+<!-- teensy -->
+<rect class="b" x="230" y="330" width="160" height="300"/><text class="t" x="290" y="352" font-weight="bold">Teensy 4.1</text>
+<g text-anchor="end"><text x="384" y="365">5 V (VIN)</text><text x="384" y="405">pin 2 PWM</text><text x="384" y="445">18 SDA, 19 SCL</text></g>
+<text x="236" y="480">3.3 V</text><text x="236" y="520">A0 key sensor</text><text x="236" y="600">A1 audio</text>
+<text x="300" y="622">GND</text><path class="g" d="M310 630V700"/>
+<path class="s" d="M390 440H590V320H820V160"/><text x="600" y="314" fill="#2563a8">I2C; INA260 VCC to 3.3 V</text>
+<!-- sensor -->
+<rect class="b" x="30" y="440" width="150" height="100"/><g class="t"><text x="105" y="462">TCRT5000</text><text x="105" y="482" font-size="12">LED: 3.3 V via 100 ohm</text><text x="105" y="500" font-size="12">Collector: 3.3 V</text><text x="105" y="518" font-size="12">Emitter: A0, with</text><text x="105" y="533" font-size="12">2.2k to ground</text></g>
+<path class="s" d="M180 475H230M180 515H230"/>
+<rect class="b" x="30" y="560" width="150" height="100"/><g class="t"><text x="105" y="582">Casio headphones</text><text x="105" y="602" font-size="12">Tip: 47k, then 1 uF</text><text x="105" y="620" font-size="12">to A1. A1 also has 10k</text><text x="105" y="638" font-size="12">to 3.3 V and 10k to</text><text x="105" y="653" font-size="12">ground</text></g>
+<path class="s" d="M180 595H230"/>
+<!-- ground bus -->
+<path class="g" d="M20 700H1180M100 160V180H20V700M105 660V700M30 520H20"/>
+<text x="560" y="725" class="t">Common ground: adapter negative, Teensy GND, INA260 GND, TC4427A GND, MOSFET source, sensor and audio grounds</text>
+</svg>

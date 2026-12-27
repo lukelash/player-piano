@@ -5,8 +5,13 @@ revised using TP-001 results.
 
 ## Scope
 
-The first complete version plays one octave (12 adjacent keys, black and white)
-on an acoustic piano. The design must be able to scale to 88 keys. A person does
+The first complete version plays one octave (12 adjacent keys, black and white).
+An acoustic piano is the final target, reached in stages: the Casio CTK-2500, then
+a weighted digital piano, then an acoustic
+([decision 0004](decisions/0004-staged-test-instruments.md)). Loudness requirements
+(REQ-F2, REQ-C1, REQ-C3) do not apply on the Casio, which has one volume.
+
+The design must be able to scale to 88 keys. A person does
 not need to play at the same time. Songs are stored in advance; live MIDI input is
 out of scope ([decision 0003](decisions/0003-play-stored-files-only.md)).
 
@@ -22,6 +27,10 @@ installed inside, depending on cost and sound quality.
 | REQ-F3 | Hold any note for its written duration without overheating | TP-001 |
 | REQ-F4 | Repeat one key at 8 notes per second or faster **(P)** | TP-001 |
 | REQ-F5 | Play all 12 prototype keys at once | 12-key test |
+| REQ-F6 | Perform a stored song with no PC connected | System test |
+| REQ-F7 | Receive song files over home Wi-Fi and keep them after power-off | System test |
+| REQ-F8 | Let the user choose songs from a list, queue them and stop playback | System test |
+| REQ-F9 | Finish the current song if Wi-Fi fails | Fault test |
 
 ## Score import
 
@@ -57,4 +66,6 @@ An offline job, separate from playback. See [score import](analysis/score-import
 | REQ-E1 | Reduce power after the strike to the minimum that holds the key down | TP-001 |
 | REQ-E2 | Report cost per key, extrapolated to 88 keys, for every actuator option | Analysis |
 | REQ-S1 | All keys release on loss of power, control or communication | Fault test |
+| REQ-S3 | No key moves at power-up until someone presses Play | Fault test |
+| REQ-S4 | A physical stop button cuts solenoid power without software | Fault test |
 | REQ-S2 | No permanent damage to the piano, and no force on a key beyond hard human playing | TP-001 |
