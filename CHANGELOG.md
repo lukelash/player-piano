@@ -21,6 +21,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Demo circuit: hardware heartbeat timer, latching thermal cutoff, gate resistor at the
+  MOSFET, and power-up steps with limits, following its first electrical review.
 - Rig 01 and demo: the stop button now also isolates the supply capacitor, which has a
   drain resistor.
 - Playback is limited to stored files (decision 0003).
