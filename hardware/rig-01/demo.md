@@ -25,6 +25,14 @@ The Pi has no analog inputs, so sensors wait for a microcontroller
 ([decision 0005](../../docs/decisions/0005-pi-and-microcontroller.md)). The
 solenoid, driver parts, power parts and frame carry over.
 
+## How the solenoid works
+
+![Cutaway of a push solenoid with power off and on](solenoid-interior.svg)
+
+Simplified; the Adafruit 413's exact internal shape may differ. It is weakest at the
+start of its travel, when the air gap is widest. Holding a key therefore takes less power
+than striking it. The coil runs hotter than the frame that the thermal switch touches.
+
 ## How the protection works
 
 | If this happens | This turns the solenoid off |
