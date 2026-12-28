@@ -1,7 +1,8 @@
 # Single-solenoid demo
 
 **Status:** design for review. Its last AI review found no blocker or major problem.
-The Pi test program is not written, so steps 8 to 11 need another review with it. Not built, simulated or checked by a person.
+The Pi test program is not written, so steps 8 to 11 need another review with it. Not built or checked by a person. Only the solenoid,
+MOSFET and Diode 1 have been [simulated](simulation/README.md).
 
 The smallest useful version of [rig 01](README.md): a Raspberry Pi Zero 2 W and one
 Adafruit 413 solenoid press one Casio key. No circuit board is soldered.

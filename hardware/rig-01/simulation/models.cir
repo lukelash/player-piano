@@ -1,0 +1,11 @@
+* Compare the hand-made models with their datasheets.
+.lib parts.lib
+VG g 0 5
+M1 d g 0 0 IRLZ44_FIT
+I1 0 d 31
+D1 k 0 SB560_FIT
+I2 0 k 5
+.op
+.meas OP ron FIND V(d)/31
+.meas OP vf FIND V(k)
+.end

@@ -1,0 +1,50 @@
+* Demo stage 1: supply, solenoid, Diode 1 and MOSFET. See README.md.
+* Left out: relay, buttons, thermal switch, timer chip and gate logic.
+* run.py replaces the .param values below; as written, this is one full-power strike.
+.lib parts.lib
+
+.param VSUP=12      ; adapter, 12 V within 3%
+.param VDRV=5       ; TC4468 supply
+.param LWIRE=1u      ; ESTIMATE: about 1 m of loose wire. run.py also tries 5 uH
+.param RDAMP=200     ; ESTIMATE: light damping of the wiring ringing
+.param LCOIL=20m    ; ESTIMATE: not published. run.py sweeps 5 mH to 100 mH
+.param RCOIL=12     ; 12 V / 1 A; to be measured
+.param DIODE=1      ; 1 = Diode 1 fitted, 0 = missing
+.param TON=50m PERIOD=1 NPULSE=1
+.param TSTART=5m TOFF=55m TEND=100m TMAX=10u
+
+* Supply. RSRC (cable, fuse) and LW (wiring) are estimates.
+V1 src 0 {VSUP}
+RSRC src p 0.1
+C1 p c1 1000u IC={VSUP}
+RESR c1 0 0.1
+LW p a {LWIRE} Rser=0.02 Rpar={RDAMP}
+
+* Solenoid as a fixed resistor and inductor. The plunger's motion is ignored.
+Lcoil a coil {LCOIL} Rser=1u
+Rcoil coil drain {RCOIL}
+
+* Diode 1, stripe to A. RFIT disconnects it when DIODE=0.
+D1 drain dk SB560_FIT
+RFIT dk a {if(DIODE>0.5, 1m, 1G)}
+
+* MOSFET and gate parts. RDRV is the TC4468 output, an estimate.
+M1 drain gate 0 0 IRLZ44_FIT
+RGS gate 0 1k
+RG drv gate 22
+RDRV pulse drv 30
+VG pulse 0 PULSE(0 {VDRV} {TSTART} 50n 50n {TON} {PERIOD} {NPULSE})
+
+* One thread and Gear integration: the wiring ringing makes the defaults very slow.
+.options plotwinsize=0 method=gear threads=1
+.tran 0 {TEND} 0 {TMAX}
+.save V(a) V(drain) V(gate) I(Lcoil) I(D1) Id(M1)
+
+.meas TRAN vd_peak MAX V(drain)
+.meas TRAN va_peak MAX V(a)
+.meas TRAN i_end AVG I(Lcoil) FROM {TOFF-1m} TO {TOFF}
+.meas TRAN p_fet AVG V(drain)*Id(M1) FROM {TOFF-1m} TO {TOFF}
+.meas TRAN i_diode MAX I(D1)
+.meas TRAN e_fet_off INTEG V(drain)*Id(M1) FROM {TOFF} TO {TEND}
+.meas TRAN t_low WHEN I(Lcoil)={0.1*VSUP/RCOIL} FALL=LAST
+.end

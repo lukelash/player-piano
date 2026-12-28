@@ -12,6 +12,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Score import requirements and proposed design.
 - Rig 01 design: frame, wiring, parts list and first power-up procedure.
 - Casio measurements and press-point sizing tool.
+- LTspice simulation of the demo's solenoid, MOSFET and Diode 1, with automatic checks.
 - Decisions 0004 to 0007, sub-projects, cost estimate and standalone playback
   requirements.
 - `CLAUDE.md`, with working instructions for Claude sessions.
