@@ -5,7 +5,7 @@ How a circuit goes from an idea to a tested build.
 | Step | Who | Tool | Result | Move on when |
 | --- | --- | --- | --- | --- |
 | 1. Define | Owner and Claude | `/define` (planned) | GitHub issue with the goal and requirement IDs | The owner agrees on the goal |
-| 2. Design | Claude | `/design-circuit` | Diagram, calculations, parts list, power-up steps | Self-check and CI pass |
+| 2. Design | Claude | `/design-circuit`, `/simulate-circuit` | Diagram, calculations, parts list, power-up steps | Self-check and CI pass |
 | 3. Review | `electrical-reviewer` agent | `/design-review` | Ranked findings in `docs/reviews/` | No blocker or major finding is open |
 | 4. Fix and re-review | Claude, then a fresh reviewer | `/design-review` | Updated design and record | As step 3 |
 | 5. Approve | **Owner** | Pull request | Merge | The owner says yes |

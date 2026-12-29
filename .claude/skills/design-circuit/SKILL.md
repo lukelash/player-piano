@@ -45,4 +45,7 @@ have the builder touch wiring while it is powered, unless pulling that wire is t
 3. Work through every section of the checklist.
 4. Run `python -m unittest` in `tools/` and check that relative links resolve.
 
+5. If the circuit has a simulation, update it and run `/simulate-circuit`. Consider a new
+   one where timing, voltage spikes or fault currents are hard to calculate by hand.
+
 Then run `/design-review`. Do not describe a design as safe or verified before that.

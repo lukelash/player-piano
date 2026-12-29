@@ -5,11 +5,14 @@
 
 .param VSUP=12      ; adapter, 12 V within 3%
 .param VDRV=5       ; TC4468 supply
-.param LWIRE=1u      ; ESTIMATE: about 1 m of loose wire. run.py also tries 5 uH
-.param RDAMP=200     ; ESTIMATE: light damping of the wiring ringing
+.param LWIRE=1u      ; ESTIMATE: about 1 m of loose wire. run.py also tries 2 and 5 uH
+.param RDAMP=200     ; ESTIMATE: damping of the wiring ringing. run.py also tries 1k
+.param LDIODE=0.1u   ; ESTIMATE: Diode 1's own leads. run.py also tries 0.5 uH
+.param RDRV=15       ; TC4468 output: 15 ohm max at 25 C, but quoted at 18 V. Tries 7 to 30
 .param LCOIL=20m    ; ESTIMATE: not published. run.py sweeps 5 mH to 100 mH
 .param RCOIL=12     ; 12 V / 1 A; to be measured
 .param DIODE=1      ; 1 = Diode 1 fitted, 0 = missing
+.param TOPEN=1       ; time at which the gate wire comes off; 1 s = never
 .param TON=50m PERIOD=1 NPULSE=1
 .param TSTART=5m TOFF=55m TEND=100m TMAX=10u
 
@@ -25,20 +28,24 @@ Lcoil a coil {LCOIL} Rser=1u
 Rcoil coil drain {RCOIL}
 
 * Diode 1, stripe to A. RFIT disconnects it when DIODE=0.
-D1 drain dk SB560_FIT
+D1 drain dl SB560_FIT
+LD1 dl dk {LDIODE} Rser=1m Rpar={RDAMP}
 RFIT dk a {if(DIODE>0.5, 1m, 1G)}
 
-* MOSFET and gate parts. RDRV is the TC4468 output, an estimate.
-M1 drain gate 0 0 IRLZ44_FIT
+* MOSFET and gate parts. S1 opens to imitate the gate wire coming off.
+M1 drain gate 0 0 IRLZ44N_FIT
 RGS gate 0 1k
-RG drv gate 22
-RDRV pulse drv 30
+RG drv gw 22
+S1 gw gate open 0 WIRE
+.model WIRE SW(Ron=1m Roff=1G Vt=0.5)
+VOPEN open 0 PWL(0 1 {TOPEN} 1 {TOPEN+1u} 0)
+ROUT pulse drv {RDRV}
 VG pulse 0 PULSE(0 {VDRV} {TSTART} 50n 50n {TON} {PERIOD} {NPULSE})
 
 * One thread and Gear integration: the wiring ringing makes the defaults very slow.
 .options plotwinsize=0 method=gear threads=1
 .tran 0 {TEND} 0 {TMAX}
-.save V(a) V(drain) V(gate) I(Lcoil) I(D1) Id(M1)
+.save V(a) V(drain) V(dl) V(gate) I(Lcoil) I(D1) Id(M1)
 
 .meas TRAN vd_peak MAX V(drain)
 .meas TRAN va_peak MAX V(a)
@@ -46,5 +53,8 @@ VG pulse 0 PULSE(0 {VDRV} {TSTART} 50n 50n {TON} {PERIOD} {NPULSE})
 .meas TRAN p_fet AVG V(drain)*Id(M1) FROM {TOFF-1m} TO {TOFF}
 .meas TRAN i_diode MAX I(D1)
 .meas TRAN e_fet_off INTEG V(drain)*Id(M1) FROM {TOFF} TO {TEND}
+.meas TRAN vg_max MAX V(gate)
+.meas TRAN vg_min MIN V(gate)
+.meas TRAN vr_diode MAX V(dl,drain)
 .meas TRAN t_low WHEN I(Lcoil)={0.1*VSUP/RCOIL} FALL=LAST
 .end

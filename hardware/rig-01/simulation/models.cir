@@ -1,11 +1,14 @@
-* Compare the hand-made models with their datasheets.
+* Compare the hand-made models with their datasheets: resistance and voltage.
 .lib parts.lib
 VG g 0 5
-M1 d g 0 0 IRLZ44_FIT
-I1 0 d 31
+M1 d1 g 0 0 IRLZ44_FIT
+I1 0 d1 31
+M2 d2 g 0 0 IRLZ44N_FIT
+I2 0 d2 25
 D1 k 0 SB560_FIT
-I2 0 k 5
+I3 0 k 5
 .op
-.meas OP ron FIND V(d)/31
+.meas OP ron_44 FIND V(d1)/31
+.meas OP ron_44n FIND V(d2)/25
 .meas OP vf FIND V(k)
 .end

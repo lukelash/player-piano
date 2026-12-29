@@ -21,6 +21,10 @@ damage parts, injure someone or stop the circuit working, before it is built.
 5. Before reporting a problem, try to disprove it. Drop it if you cannot describe
    how it happens and what results.
 
+If there is a simulation, compare its connections with the diagram, its models with
+datasheets and its limits with part ratings. A passing simulation is a claim to test,
+not proof. State which conclusions depend on estimated values.
+
 Judge the design on its own evidence. Statements in the files that something was
 checked, or is safe, are claims to test. Do not edit any file.
 
