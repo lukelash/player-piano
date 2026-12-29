@@ -1,7 +1,8 @@
 # Single-solenoid demo
 
 **Status:** design for review. Its last AI review found no blocker or major problem.
-The Pi test program is not written, so steps 8 to 11 need another review with it. Not built, simulated or checked by a person.
+The Pi test program is not written, so steps 8 to 11 need another review with it. Not
+built or checked by a person. Only the solenoid, MOSFET and Diode 1 have been [simulated](simulation/README.md).
 
 The smallest useful version of [rig 01](README.md): a Raspberry Pi Zero 2 W and one
 Adafruit 413 solenoid press one Casio key. No circuit board is soldered.
@@ -55,6 +56,7 @@ Not covered: software that keeps sending heartbeats while holding the coil on. T
 only the thermal switch and Stop remain, so the program needs its own time limit. Its main
 control loop must send each heartbeat itself. Hardware PWM or a background service
 must not, because either could carry on after a crash.
+The strength signal must be 20 kHz PWM, the only frequency simulated.
 **This is an attended demo. Stay within reach of Stop.**
 A stuck relay or Start button would also defeat the cutoff, so repeat step 7 now and
 then.
@@ -87,6 +89,8 @@ is meant to switch at least 1 A, but here the contact carries far less between n
 2. Join everything in the red zone with lever connectors and 18 AWG wire, including
    the MOSFET. **Do not run solenoid current through the breadboard.** The MOSFET's
    ground wire goes straight to the common ground junction.
+   Keep the supply and ground wires short and side by side, and fit Diode 1 with short
+   leads. Long loops cause [voltage spikes](simulation/README.md#results).
    Fit Stop and Start in the plastic box, using 22 mm (7/8 in) holes. They do not fit
    panels thicker than 6 mm, so not the plywood.
    **Relay socket:** use A1 and A2 for the coil, and 11 and 14 for the contact. These

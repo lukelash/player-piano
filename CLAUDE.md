@@ -20,6 +20,7 @@ order: quiet, consistent, efficient. Status and next steps: [roadmap](docs/roadm
 - Run `python -m unittest` in `tools/` before pushing.
 - Follow the [hardware workflow](docs/workflow.md). Use `/design-circuit` for any change
   to a circuit, its parts or power-up steps, then `/design-review`.
+- Use `/simulate-circuit` after changing a simulated circuit. A pass is not proof of safety.
 - Label every number as measured, sourced (with a link) or estimated. Never present
   a seller's headline force as the starting force.
 - Record findings and decisions in the repo as they are made, not only in chat.

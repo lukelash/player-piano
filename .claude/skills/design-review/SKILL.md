@@ -10,7 +10,7 @@ request to start the `electrical-reviewer` agent, once per round.
 
 ## Each round
 
-1. **Prepare a clean copy** in a temporary folder: the diagram, guide, relevant rows of
+1. **Prepare a clean copy** in a temporary folder: the diagram, guide, any simulation, relevant rows of
    the parts list, `docs/safety.md` and `docs/electrical-checklist.md`. Add datasheet
    text if it is available. Leave out `docs/reviews/`, the changelog and any status note
    about earlier reviews, so the reviewer judges the design by itself.

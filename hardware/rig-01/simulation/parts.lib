@@ -1,0 +1,19 @@
+* Simplified part models for the single-solenoid demo.
+* LTspice has no model for these parts. Each is fitted by hand to its datasheet,
+* not supplied by the manufacturer. run.py checks the marked (*) values.
+
+* IRLZ44, https://www.vishay.com/docs/91328/irlz44.pdf
+* (*) on-resistance 0.028 ohm maximum at 5 V gate, 31 A
+* Threshold set to its 2.0 V maximum. Breakdown set to its 60 V minimum.
+* (*) Ciss 3300 pF, Coss 1200 pF, Crss 200 pF at 25 V.
+.model IRLZ44_FIT VDMOS(Vto=2 Kp=33 Rd=15m Rs=3m Rb=10m Rg=1 Cgs=3.1n Cgdmax=4n Cgdmin=0.15n Cjo=5.9n M=0.5 Vj=0.75 Is=10p BV=60 IBV=250u)
+
+* SB560, https://www.vishay.com/docs/88721/sb520.pdf
+* (*) forward voltage 0.65 V maximum at 5 A. Capacitance is an estimate.
+.model SB560_FIT D(Is=1u N=1.05 Rs=46m Cjo=600p M=0.5 Vj=0.5 BV=60 IBV=0.5m)
+
+* IRLZ44N, https://www.infineon.com/dgdl/irlz44npbf.pdf?fileId=5546d462533600a40153567217c32725
+* A different part from the IRLZ44: 55 V minimum breakdown and less capacitance.
+* (*) on-resistance 0.025 ohm maximum at 5 V gate, 25 A
+* (*) Ciss 1700 pF, Coss 400 pF, Crss 150 pF at 25 V.
+.model IRLZ44N_FIT VDMOS(Vto=2 Kp=33 Rd=12m Rs=3m Rb=10m Rg=1 Cgs=1.55n Cgdmax=2.2n Cgdmin=0.12n Cjo=1.47n M=0.5 Vj=0.75 Is=10p BV=55 IBV=250u)
