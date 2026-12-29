@@ -13,9 +13,10 @@ microSD card, its own 5 V supply and header pins.
 
 ![Demo wiring](demo-wiring.svg)
 
-[Animated version](demo-animation.html): current and voltage as the Pi presses a key.
-Download it and open it in a browser; GitHub shows only its code. It contains a copy of
-the diagram above, so update both together. If they differ, follow the diagram.
+[Animated version](https://lukelash.github.io/player-piano/): current and voltage as the Pi
+presses a key. The site is published from [demo-animation.html](demo-animation.html) when
+that file changes on `main`. It contains a copy of the diagram above, so update both
+together. If they differ, follow the diagram.
 
 ## What it can and cannot show
 

@@ -22,6 +22,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Hardware workflow, with `/design-circuit` and `/design-review` skills.
 - Electrical reviewer agent, design checklist and first review of the demo.
 - Cutaway drawing of a push solenoid and an animated schematic in the demo guide.
+- Public project site showing the animated schematic, published by GitHub Actions.
 - Prior-art review, with a release-noise requirement and test.
 
 ### Changed
