@@ -12,6 +12,10 @@ microSD card, its own 5 V supply and header pins.
 
 ![Demo wiring](demo-wiring.svg)
 
+[Animated version](demo-animation.html): current and voltage as the Pi presses a key.
+Download it and open it in a browser; GitHub shows only its code. It contains a copy of
+the diagram above, so update both together. If they differ, follow the diagram.
+
 ## What it can and cannot show
 
 | Can show | Needs the full rig |
@@ -24,6 +28,14 @@ microSD card, its own 5 V supply and header pins.
 The Pi has no analog inputs, so sensors wait for a microcontroller
 ([decision 0005](../../docs/decisions/0005-pi-and-microcontroller.md)). The
 solenoid, driver parts, power parts and frame carry over.
+
+## How the solenoid works
+
+![Cutaway of a push solenoid with power off and on](solenoid-interior.svg)
+
+Simplified; the Adafruit 413's exact internal shape may differ. It is weakest at the
+start of its travel, when the air gap is widest. Holding a key therefore takes less power
+than striking it. The coil runs hotter than the frame that the thermal switch touches.
 
 ## How the protection works
 
