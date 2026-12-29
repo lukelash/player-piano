@@ -1,6 +1,6 @@
 # 0008: Simulate circuits with LTspice
 
-**Status:** proposed; accepted when the owner merges it
+**Status:** accepted
 
 ## Context
 
